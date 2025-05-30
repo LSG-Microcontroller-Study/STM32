@@ -9,7 +9,7 @@ public:
     MyObject();
     ~MyObject();
     int GetNumber();
-
+    char* GetMessage(char* message);
 private:
 
 };

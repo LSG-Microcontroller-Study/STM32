@@ -73,6 +73,13 @@ int main(void)
   {
     MyObject mobj;
     int a = mobj.GetNumber();
+
+    char my_message[3] = {'H','E','L'};
+    char my_message2[3] = {'1','2','3'};
+
+    char* message = mobj.GetMessage(my_message);
+    char* message2 = mobj.GetMessage(my_message2);
+
     HAL_Delay(1000);
   }
  
