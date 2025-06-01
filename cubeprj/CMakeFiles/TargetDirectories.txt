@@ -1,6 +1,0 @@
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/CMakeFiles/cubeprj.dir
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/CMakeFiles/edit_cache.dir
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/CMakeFiles/rebuild_cache.dir
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/cmake/stm32cubemx/CMakeFiles/STM32_Drivers.dir
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/cmake/stm32cubemx/CMakeFiles/edit_cache.dir
-C:/Users/luigi.santagada/Desktop/CUBEMX2/firttest/cubeprj/cmake/stm32cubemx/CMakeFiles/rebuild_cache.dir
