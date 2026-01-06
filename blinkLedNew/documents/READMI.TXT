@@ -1,0 +1,2 @@
+Quando si modifica il path si deve cancellare la cartella di build e debug perchè mantiene percorsi assoluti.
+Ad ogni modo è buona norma farlo ogni volta si riprende un vecchio codice STM32.
