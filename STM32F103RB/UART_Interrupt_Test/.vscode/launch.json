@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Debug",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: Build Debug",
+            "runEntry": "main",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/UART_Interrupt_Test.elf"
+                }
+            ]
+        }
+    ],
+    "compounds": [
+        {
+            "name": "STM32Cube: Release (Build + Flash)",
+            "configurations": [],
+            "preLaunchTask": "STM32: Release - Build and Flash"
+        }
+    ]
+}
