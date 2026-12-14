@@ -24,6 +24,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "UartRingbuffer.h"
+#include "App.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,27 +97,14 @@ int main(void) {
     MX_USART2_UART_Init();
     /* USER CODE BEGIN 2 */
     Ringbuf_init();
+    AppRun(person.address->city);
     /* USER CODE END 2 */
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */
     while (1) {
         /* USER CODE END WHILE */
         /* USER CODE BEGIN 3 */
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
-        HAL_Delay(1000);
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
-        HAL_Delay(1000);
-        if (IsDataAvailable()) {
-            char c = Uart_read();
-            Uart_sendstring(person.address->city);
-        }
-
-        /*        if (Wait_for("hello")) {
-                   char payload[2];
-                   const int received = Get_after("hello", sizeof payload,
-           payload); Uart_sendstring(received ? "received\r\n" : "not
-           received\r\n");
-               } */
+        /* Application loop is implemented in App.cpp. */
     }
     /* USER CODE END 3 */
 }
