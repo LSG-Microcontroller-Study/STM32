@@ -1,9 +1,11 @@
 cmake_minimum_required(VERSION 3.22)
-project(UART_RING_BUFFER_STM32F103RB LANGUAGES C ASM)
+project(UART_RING_BUFFER_STM32F103RB LANGUAGES C CXX ASM)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(hal_dir "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32F1xx_HAL_Driver")
 set(cmsis_dir "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS")
@@ -14,6 +16,7 @@ file(GLOB hal_sources CONFIGURE_DEPENDS "${hal_dir}/Src/stm32f1xx_hal*.c")
 
 add_executable(${PROJECT_NAME}
     Core/Src/main.c
+    Core/Src/App.cpp
     Core/Src/UartRingbuffer.c
     Core/Src/stm32f1xx_hal_msp.c
     Core/Src/stm32f1xx_it.c
