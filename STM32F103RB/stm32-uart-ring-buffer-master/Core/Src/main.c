@@ -18,6 +18,8 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "Address.h"
+#include "Person.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -64,52 +66,57 @@ static void MX_USART2_UART_Init(void);
  * @retval int
  */
 int main(void) {
+    struct Address address;
+    address.street = "123 Main St";
+    address.city = "Anytown";
+    address.state = "CA";
+    address.zip = "12345";
+
+    struct Person person;
+    person.age = 30;
+    person.name = "John";
+    person.surname = "Doe";
+    person.address = &address;
 
     /* USER CODE BEGIN 1 */
-
     /* USER CODE END 1 */
-
     /* MCU
      * Configuration--------------------------------------------------------*/
-
     /* Reset of all peripherals, Initializes the Flash interface and the
      * Systick. */
     HAL_Init();
-
     /* USER CODE BEGIN Init */
-
     /* USER CODE END Init */
-
     /* Configure the system clock */
     SystemClock_Config();
-
     /* USER CODE BEGIN SysInit */
-
     /* USER CODE END SysInit */
-
     /* Initialize all configured peripherals */
     MX_GPIO_Init();
     MX_USART2_UART_Init();
     /* USER CODE BEGIN 2 */
     Ringbuf_init();
     /* USER CODE END 2 */
-
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */
     while (1) {
         /* USER CODE END WHILE */
-
         /* USER CODE BEGIN 3 */
         HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_SET);
         HAL_Delay(1000);
         HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
         HAL_Delay(1000);
-
-        if (Wait_for("hello")) {
-            char payload[2];
-            const int received = Get_after("hello", sizeof payload, payload);
-            Uart_sendstring(received ? "received\r\n" : "not received\r\n");
+        if (IsDataAvailable()) {
+            char c = Uart_read();
+            Uart_sendstring(person.address->city);
         }
+
+        /*        if (Wait_for("hello")) {
+                   char payload[2];
+                   const int received = Get_after("hello", sizeof payload,
+           payload); Uart_sendstring(received ? "received\r\n" : "not
+           received\r\n");
+               } */
     }
     /* USER CODE END 3 */
 }
@@ -121,7 +128,6 @@ int main(void) {
 void SystemClock_Config(void) {
     RCC_OscInitTypeDef RCC_OscInitStruct = {0};
     RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-
     /** Initializes the RCC Oscillators according to the specified parameters
      * in the RCC_OscInitTypeDef structure.
      */
@@ -134,7 +140,6 @@ void SystemClock_Config(void) {
     if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK) {
         Error_Handler();
     }
-
     /** Initializes the CPU, AHB and APB buses clocks
      */
     RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK |
@@ -143,7 +148,6 @@ void SystemClock_Config(void) {
     RCC_ClkInitStruct.AHBCLKDivider = RCC_SYSCLK_DIV1;
     RCC_ClkInitStruct.APB1CLKDivider = RCC_HCLK_DIV4;
     RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV2;
-
     if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_0) != HAL_OK) {
         Error_Handler();
     }
@@ -155,13 +159,9 @@ void SystemClock_Config(void) {
  * @retval None
  */
 static void MX_USART2_UART_Init(void) {
-
     /* USER CODE BEGIN USART2_Init 0 */
-
     /* USER CODE END USART2_Init 0 */
-
     /* USER CODE BEGIN USART2_Init 1 */
-
     /* USER CODE END USART2_Init 1 */
     huart2.Instance = USART2;
     huart2.Init.BaudRate = 115200;
@@ -175,7 +175,6 @@ static void MX_USART2_UART_Init(void) {
         Error_Handler();
     }
     /* USER CODE BEGIN USART2_Init 2 */
-
     /* USER CODE END USART2_Init 2 */
 }
 
@@ -187,31 +186,22 @@ static void MX_USART2_UART_Init(void) {
 static void MX_GPIO_Init(void) {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
     /* USER CODE BEGIN MX_GPIO_Init_1 */
-
     /* USER CODE END MX_GPIO_Init_1 */
-
     /* GPIO Ports Clock Enable */
     __HAL_RCC_GPIOA_CLK_ENABLE();
-
     /*Configure GPIO pin Output Level */
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, GPIO_PIN_RESET);
-
     /*Configure GPIO pin : PA5 */
     GPIO_InitStruct.Pin = GPIO_PIN_5;
     GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
     GPIO_InitStruct.Pull = GPIO_NOPULL;
     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
-
     /* USER CODE BEGIN MX_GPIO_Init_2 */
-
     /* USER CODE END MX_GPIO_Init_2 */
 }
-
 /* USER CODE BEGIN 4 */
-
 /* USER CODE END 4 */
-
 /**
  * @brief  This function is executed in case of error occurrence.
  * @retval None
