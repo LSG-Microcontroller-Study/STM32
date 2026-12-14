@@ -18,8 +18,6 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "Address.h"
-#include "Person.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -67,18 +65,6 @@ static void MX_USART2_UART_Init(void);
  * @retval int
  */
 int main(void) {
-    struct Address address;
-    address.street = "123 Main St";
-    address.city = "Anytown";
-    address.state = "CA";
-    address.zip = "12345";
-
-    struct Person person;
-    person.age = 30;
-    person.name = "John";
-    person.surname = "Doe";
-    person.address = &address;
-
     /* USER CODE BEGIN 1 */
     /* USER CODE END 1 */
     /* MCU
@@ -97,7 +83,7 @@ int main(void) {
     MX_USART2_UART_Init();
     /* USER CODE BEGIN 2 */
     Ringbuf_init();
-    AppRun(person.address->city);
+    AppRun();
     /* USER CODE END 2 */
     /* Infinite loop */
     /* USER CODE BEGIN WHILE */
