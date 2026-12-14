@@ -17,6 +17,7 @@ file(GLOB hal_sources CONFIGURE_DEPENDS "${hal_dir}/Src/stm32f1xx_hal*.c")
 add_executable(${PROJECT_NAME}
     Core/Src/main.c
     Core/Src/App.cpp
+    Core/Src/PersonCpp.cpp
     Core/Src/UartRingbuffer.c
     Core/Src/stm32f1xx_hal_msp.c
     Core/Src/stm32f1xx_it.c
