@@ -7,7 +7,7 @@
             "name": "STM32Cube: Debug via ST-LINK",
             "cwd": "${workspaceFolder}",
             "preLaunchTask": "STM32: Compila Debug",
-            "runEntry": "main",
+            "runEntry": "",
             "imagesAndSymbols": [
                 {
                     "imageFileName": "${workspaceFolder}/build/Debug/UART_RING_BUFFER_STM32F103RB.elf"

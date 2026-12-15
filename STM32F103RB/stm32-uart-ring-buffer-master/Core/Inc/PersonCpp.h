@@ -7,7 +7,7 @@
 class PersonCpp
 {
 public:
-    PersonCpp(char* name, char* surname, uint8_t age): name(name), surname(surname), age(age) {}
+    PersonCpp(char* name, char* surname, uint8_t age);
     char*getName();
     char*getSurname();
     uint8_t getAge();
