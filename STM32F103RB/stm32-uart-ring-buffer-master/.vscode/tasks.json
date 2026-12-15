@@ -16,6 +16,34 @@
             "dependsOn": "STM32: Configura Debug",
             "group": { "kind": "build", "isDefault": true },
             "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "STM32: Configura Release",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "Release"],
+            "problemMatcher": []
+        },
+        {
+            "label": "STM32: Compila Release",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "Release"],
+            "dependsOn": "STM32: Configura Release",
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "STM32: Release - Build and Flash",
+            "type": "process",
+            "command": "${env:LOCALAPPDATA}/stm32cube/bundles/programmer/2.24.0+st.1/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c", "port=SWD",
+                "-w", "${workspaceFolder}/build/Release/UART_RING_BUFFER_STM32F103RB.elf",
+                "-v", "-rst"
+            ],
+            "dependsOn": "STM32: Compila Release",
+            "problemMatcher": []
         }
     ]
 }
