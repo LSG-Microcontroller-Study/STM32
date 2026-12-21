@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "stlinkgdbtarget",
+            "request": "launch",
+            "name": "STM32Cube: Debug via ST-LINK",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "STM32: Compila Debug",
+            "runEntry": "",
+            "imagesAndSymbols": [
+                {
+                    "imageFileName": "${workspaceFolder}/build/Debug/FreeRTOS_Queue.elf"
+                }
+            ]
+        }
+    ]
+}

@@ -65,6 +65,24 @@
             "problemMatcher": [
                 "$gcc"
             ]
+        },
+        {
+            "label": "STM32: Release - Build and Flash",
+            "type": "process",
+            "command": "${env:LOCALAPPDATA}/stm32cube/bundles/programmer/2.24.0+st.1/bin/STM32_Programmer_CLI.exe",
+            "args": [
+                "-c",
+                "port=SWD",
+                "-w",
+                "${workspaceFolder}/build/Release/FreeRTOS_Queue.elf",
+                "-v",
+                "-rst"
+            ],
+            "dependsOn": "STM32: Compila Release",
+            "problemMatcher": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
         }
     ]
 }
