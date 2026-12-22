@@ -42,13 +42,28 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined library search paths
 )
 
+# External UART Ring Buffer library (same repository used by the UART example).
+# The default assumes both LSG repositories are cloned under the same root.
+set(UART_RING_BUFFER_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../../LSG-Microcontroller-Libraries/STM32/UART Ring Buffer"
+    CACHE PATH "Percorso della libreria UART Ring Buffer")
+
+if(NOT EXISTS "${UART_RING_BUFFER_DIR}/Src/UartRingbuffer.c" OR
+   NOT EXISTS "${UART_RING_BUFFER_DIR}/Inc/UartRingbuffer.h")
+    message(FATAL_ERROR
+        "UART Ring Buffer not found at: ${UART_RING_BUFFER_DIR}. "
+        "Set UART_RING_BUFFER_DIR to the local library folder.")
+endif()
+
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+    "${UART_RING_BUFFER_DIR}/Src/UartRingbuffer.c"
     # Add user sources here
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+    "${UART_RING_BUFFER_DIR}/Inc"
     # Add user defined include paths
 )
 
